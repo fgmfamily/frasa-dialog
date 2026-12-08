@@ -179,6 +179,7 @@ body.gk-on{padding-top:60px}body.gk-on>header{top:60px!important}
 .fd-s0{--sp:#1d4ed8;--bg:#eff6ff;--bd:#bfdbfe}.fd-s1{--sp:#b45309;--bg:#fffbeb;--bd:#fde68a;flex-direction:row-reverse}.fd-s2{--sp:#7e22ce;--bg:#faf5ff;--bd:#e9d5ff}.fd-s1 .fd-bub{border-radius:18px 4px 18px 18px}
 .fd-turn.focus .fd-bub{border-color:var(--sp);box-shadow:0 0 0 3px #fde047}.fd-chat .gk-blank{white-space:normal}.gk-opt small{color:#64748b}
 @media(max-width:600px){#gkHdr .gk-logo,#gkXp{display:none}.fd-chat.gk-story{font-size:17px;line-height:1.85}.fd-av{width:28px;height:28px}}
+.fd-ask{font-size:17px;font-weight:600;margin:0 0 10px;padding:10px 14px;border:2px solid var(--c);border-radius:14px;background:var(--t);color:var(--d)}.gk-split .gk-opts .gk-opt{padding-left:18px}
 </style>
 </head>
 <body>
@@ -1490,11 +1491,11 @@ function renderQuiz(){
   const wait=Math.ceil((lock.until-Date.now())/1000),locked=wait>0&&!S.done;
   const picked=exam?(S.sel||S.res[S.i]):S.sel;
   const opts=locked?`<div class="gk-lock">👀 Baca dialog yang disorot dahulu… <b id="gkWait">${wait}</b></div>`
-    :`<div class="gk-opts">${S.opts.map((o,i)=>{let c='',tag='';
+    :`<div class="fd-ask">👉 Pilih satu frasa untuk tempat kosong <b>(${b+1})</b></div><div class="gk-opts">${S.opts.map((o,i)=>{let c='',tag='';
       const at=x.qs.findIndex((y,bi)=>bi!==b&&filled(bi)===o),off=S.done||S.out.includes(o)||(!exam&&at>=0);
       if(S.done&&o===q.ans)c='ok';else if(S.out.includes(o))c='bad';else if(o===picked)c='pick';else if(at>=0)c='done';
       if(at>=0)tag=` <small>(dipakai di ${at+1})</small>`;
-      return`<div class="gk-optw"><button class="gk-opt ${c}" data-act="pick" data-i="${i}" ${off?'disabled':''}><b>${'ABCDEF'[i]}</b> ${esc(o)}${tag}</button>${exam?'':`<button class="gk-dict" data-act="optword" data-i="${i}" title="Maksud">📖</button>`}</div>`;}).join('')}</div>`;
+      return`<div class="gk-optw"><button class="gk-opt ${c}" data-act="pick" data-i="${i}" ${off?'disabled':''}>${esc(o)}${tag}</button>${exam?'':`<button class="gk-dict" data-act="optword" data-i="${i}" title="Maksud">📖</button>`}</div>`;}).join('')}</div>`;
   let foot='';
   if(exam){foot=`<div class="gk-row"><button class="gk-btn" data-act="prev" ${S.i?'':'disabled'}>← Sebelum</button>${S.i<S.list.length-1?'<button class="gk-btn pri big" data-act="next">Seterusnya →</button>':'<button class="gk-btn pri big" data-act="submit">📨 Hantar</button>'}</div><div class="gk-sub">Dijawab: ${S.res.filter(r=>r!=null).length}/${S.list.length}</div>`;}
   else if(S.done){const ok=S.res[S.i].ok;foot=`<div class="gk-card gk-fb ${ok?'good':'oops'}"><b>${ok?(S.tries===1?'✅ Betul!':'👍 Betul pada cubaan kedua'):'Jawapan: '+esc(q.ans)}</b>${explain(q)}<button class="gk-btn pri big" data-act="next">${S.i<S.list.length-1?'Soalan seterusnya →':'Lihat keputusan 🎉'}</button></div>`;}
